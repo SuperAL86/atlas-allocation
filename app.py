@@ -434,11 +434,12 @@ if run_btn:
         """, unsafe_allow_html=True)
 
     with e2:
-        taa_in_use = [t for t in TAA_VIEWS if t in result.get("engineInfo",{}).get("taaViews",[])]
+        # taaViews is an int (count), not a list
+        active_tickers = {p["ticker"] for cls in picks for p in cls["picks"]}
         taa_lines = "\n".join([
             f'<li><code>{t}</code>: {"+" if v>0 else ""}{v*100:.1f}% 超额预期</li>'
             for t,v in TAA_VIEWS.items()
-            if any(t in p["ticker"] for cls in picks for p in cls["picks"])
+            if t in active_tickers
         ])
         st.markdown(f"""
         <div class="explain-box explain-purple">
